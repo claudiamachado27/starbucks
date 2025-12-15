@@ -1,0 +1,302 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.center{
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1280px;
+    margin:0 auto;
+    padding:0 2%;
+}
+
+html,body{
+    height:100%;
+    overflow-y: hidden;
+    overflow-x:hidden; 
+} 
+
+
+header{
+    padding:20px 0;
+    position: relative; /* Importante para o posicionamento do menu mobile */
+}
+
+/* --- LOGO --- */
+.logo{
+    width:50%; /* 50% para desktop */
+}
+
+/* --- MENU DESKTOP (Links) --- */
+.menu{
+    width:50%; /* 50% para desktop */
+    text-align: right;
+    padding-top: 5px;
+    display: block;   /* Garante que o menu de links esteja visível no desktop */
+}
+
+.menu a{
+    color:black;
+    text-decoration: none;
+    font-weight: bold;
+    margin: 0 10px;
+    transition: color 0.3s;
+}
+
+.menu a:hover{
+    color:#017143;
+}
+/* --- HAMBURGER (Base, Fora do Menu) --- */
+.hamburger {
+    display: none; /* Inicialmente escondido no desktop */
+    cursor: pointer;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    z-index: 20; 
+}
+
+.hamburger div {
+    width: 30px;
+    height: 3px;
+    background-color: black;
+    transition: all 0.3s linear;
+}
+
+
+/* --- SEÇÃO SOBRE--- */
+
+section.info{
+    height: calc(100% - 200px);
+    position: relative;
+}
+
+
+.extras{
+    position: absolute;
+    bottom:-450px;
+    right:-500px;
+    width: 1000px;
+    height:1000px;
+    border-radius:50%;
+    background-color: #017143;
+}
+
+.social-media{
+    position: absolute;
+    right: 537px;
+    top:200px;
+}
+
+.social-media img{
+    display: block;
+    width:20px;
+    margin:20px 0;
+}
+
+.text-info{
+    margin-top:100px;
+}
+
+.text-info h1{
+    font-size: 50px;
+}
+
+.text-info p{
+    margin:20px 0;
+    color:black;
+    font-size: 16px;
+    font-weight: thin;
+    max-width: 530px;
+}
+
+.text-info button{
+    border:0;
+    background-color: #017143;
+    color:white;
+    border-radius:10px;
+    width:150px;
+    height:40px;
+    cursor: pointer;
+}
+
+.text-info button:hover{
+      transform: translateY(-5px);
+}
+
+/* Miniaturas na parte inferior */
+.thumb {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.thumb img {
+    width: 60px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.thumb img:hover {
+    transform: translateY(-10px);
+}
+
+
+
+/* ================================ */
+/* ===== RESPONSIVIDADE - 1024px ===== */
+/* ================================ */
+@media (max-width: 1024px) {
+header {
+    padding: 20px 10px;
+}
+
+.logo img {
+    max-width: 66px;
+}
+
+/* Seção "sobre" */
+.text-info h1 {
+    font-size: 40px;
+}
+
+.text-info p {
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+/* Imagens extras (círculo) */
+.extras {
+    bottom: -350px;
+    right: -400px;
+    width: 800px;
+    height: 800px;
+}
+
+.social-media {
+    right: 400px;
+}
+
+
+
+.thumb img {
+    width: 50px;
+}
+}
+
+/* ================================ */
+/* ===== RESPONSIVIDADE - 768px (MOBILE) ===== */
+/* ================================ */
+@media (max-width: 768px) {    
+/* 1. LAYOUT PRINCIPAL DO HEADER */
+header {
+    padding: 15px 0;
+}
+
+.center {
+    justify-content: space-between; /*  Garante que logo, menu e hamburger fiquem alinhados */
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    width: auto; 
+}
+
+/* 2. EXIBINDO O HAMBURGER (ÍCONE) */
+.hamburger {
+    display: flex; /* AGORA ELE APARECE */
+    order: 2; /* Garante que ele fique à direita */
+}
+
+/* 3. CONFIGURAÇÃO DO MENU MOBILE (Container dos links) */
+.menu {
+    position: absolute;   /* Move o menu para fora da tela por padrão */
+    top: 100%; /* Começa abaixo do header */
+    right: -100%; /* ESCONDE fora da tela */
+    width: 100%;
+    height: 100vh;
+    padding-top: 10px;
+    background-color: #f7f7f7;
+    flex-direction: column; 
+    justify-content: flex-start;
+    align-items: center;
+    transition: right 0.4s ease-in-out; 
+    z-index: 10;
+    display: none;/* Oculta o container de links por padrão */
+    width: 100%;
+    order: 3; /* Para evitar que ocupe espaço no header */
+}
+
+/* Oculta os links que estavam visíveis no desktop */
+.menu a {
+    display: none; 
+}
+
+/* MOSTRA O MENU QUANDO A CLASSE .ACTIVE É ADICIONADA PELO JS */
+.menu.active {
+    right: 0; /* Move para dentro da tela */
+    display: flex; /* O container de links é exibido */
+}
+
+.menu.active a {
+    display: block; /* Os links dentro do menu ativo são exibidos */
+    width: 100%;
+    text-align: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+/* 4. AJUSTES GERAIS DE CONTEÚDO */
+.text-info{
+    margin-top: 100px;
+}
+
+.text-info h1 { 
+    font-size: 30px; 
+}
+
+.text-info p {
+    font-size: 14px; 
+    margin: 15px 0; 
+    width: 450px; 
+}
+
+.extras { 
+    bottom: -391px; 
+    right: -377px; 
+    width: 612px; 
+    height: 544px; 
+}
+
+.extras img{
+    width: 186px;
+    margin-left: 100px; 
+}
+
+.social-media {
+    top: -362px
+   
+}
+
+.social-media img {
+    width: 20px;    
+}
+
+.thumb {
+    bottom: 80px; 
+    left: 23%;
+}
+
+.thumb img {
+    width: 40px; 
+}
+}
+

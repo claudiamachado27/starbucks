@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8"><!-- Define o conjunto de caracteres como UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"><!-- Responsividade em dispositivos móveis -->
+    <meta name="description" content="Freshly brewed, just for you"><!-- Descrição da página (importante para SEO e resultados de busca) -->
+    <title>StarBucks Coffee</title><!-- Título que aparece na aba do navegador -->
+    <link rel="stylesheet" type="text/css" href="css/style.css"><!-- Arquivo de estilos CSS externo -->
+    <link rel="icon" type="image/x-icon" href="assets/favicon.png"><!-- Ícone que aparece na aba do navegador (favicon) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> <!-- Biblioteca de ícones Font Awesome para usar ícones prontos -->
+    <script src="/js/script.js" defer></script>  <!-- Arquivo de JavaScript externo (carregado de forma assíncrona com defer) -->
+</head>
+
+<body>
+    
+    <header>
+        <div class="center">
+            <div class="logo"><img src="assets/logo.svg" /></div><div class="hamburger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        
+        <div class="menu">
+            <a href="#">Menu</a>
+            <a href="#">Our Coffes</a>
+            <a href="#">Gift Cards</a>
+            <a href="#">About Us</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="info">
+        <div class="extras" id="extras-circle">
+            <img src="assets/img1.png" id="main-image" />
+            <div class="social-media">
+                <a href=""><img src="assets/facebook.png" /></a>
+                <a href=""><img src="assets/instagram.png" /></a>
+                <a href=""><img src="assets/tiktok.png" /></a>
+            </div>
+        </div>
+        <div class="center">
+            <div class="text-info">
+                <h1>It's not just Coffee<br/>It's <span style="color: #017143;">StarBucks</span></h1>
+                <p>The art of a perfect moment, in every cup. <br>Experience the unique flavor that makes your day special, every time.</p>
+                <button>Learn More</button>
+            </div>
+        </div>
+
+        <div class="thumb">
+            <img src="assets/thumb1.png" onclick="mudarImagem('assets/img1.png'); mudarCor('#017143')">
+            <img src="assets/thumb2.png" onclick="mudarImagem('assets/img2.png'); mudarCor('#eb7495')">
+            <img src="assets/thumb3.png" onclick="mudarImagem('assets/img3.png'); mudarCor('#A98064')">
+        </div>
+
+    </section>
+
+
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
+
